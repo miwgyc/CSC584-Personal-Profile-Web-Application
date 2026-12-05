@@ -8,7 +8,7 @@
 
 ## 2. Project Description
 
-The Personal Profile Management System is a Java-based web application that allows students to submit, store, view, and search their personal profile information. The system uses MySQL database to store student records and applies the MVC architecture to manage the application.
+The Personal Profile Management System is a Java-based web application that allows students to submit, store, view, and search their personal profile information. The system uses a MySQL database to store student records and applies the MVC architecture to manage the application.
 
 ## 3. Technologies Used
 

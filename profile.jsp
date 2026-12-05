@@ -4,71 +4,55 @@
     Author     : Aimi
 --%>
 
-<%@ page contentType="text/html;charset=UTF-8"
-         pageEncoding="UTF-8" %>
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="com.csc584.ProfileBean"%>
+
+<%
+    ProfileBean profile = (ProfileBean) request.getAttribute("profile");
+%>
 
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>My Personal Profile</title>
-        <link  rel="stylesheet" href="style.css">
-    </head>
-    
-    <body>
-        
-        <div class="Container">
-            <div Class="Profile-card">
-                
-        <h1>Personal Profile</h1>
-        
-        <p class="success">
-            Your Profile has been submitted successfully!
-        </p> 
-        
-        <div class="orfile-info">
-            
-            <p>
-                <strong>Full Name:</strong>
-                <%= request.getAttribute("name") %>
-            </p>
-            
-            <p>
-                <strong>Student ID:</strong>
-                <%= request.getAttribute("studentId") %>
-            </p>
-            
-            <p>
-                <strong>Programme:</strong>
-                <%= request.getAttribute("programme") %>
-            </p>
-            
-            <p>
-                <strong>Email Address:</strong>
-                <%= request.getAttribute("email") %>
-            </p>
-            
-            <p>
-                <strong>Hobbies:</strong>
-                <%= request.getAttribute("hobbies") %>
-            </p>
-            
-             <p>
-                    <strong>Short Self-Introduction:</strong>
-                </p>
+<head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-                <div class="introduction">
-                    <%= request.getAttribute("introduction") %>
-                </div>
+    <div class="container">
+        <h1>Profile Submitted Successfully!</h1>
 
-            </div>
+        <% if (profile != null) { %>
 
-            <a href="index.html" class="back-button">
-                Edit Profile
-            </a>
-            
-            </div>
-        </div>
-                    
-    </body>
+            <h2>Student Profile</h2>
+
+            <p><strong>Student ID:</strong>
+                <%= profile.getStudentID() %></p>
+
+            <p><strong>Name:</strong>
+                <%= profile.getName() %></p>
+
+            <p><strong>Programme:</strong>
+                <%= profile.getProgramme() %></p>
+
+            <p><strong>Email:</strong>
+                <%= profile.getEmail() %></p>
+
+            <p><strong>Hobbies:</strong>
+                <%= profile.getHobbies() %></p>
+
+            <p><strong>Introduction:</strong>
+                <%= profile.getIntroduction() %></p>
+
+        <% } else { %>
+
+            <p>No profile information found.</p>
+
+        <% } %>
+
+        <a href="index.html">Back to Profile Form</a>
+    </div>
+
+</body>
 </html>
